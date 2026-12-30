@@ -36,7 +36,7 @@ def page(title, desc, body, path='/', attrs='', download=False, analytics=True):
   <meta property="og:image" content="https://fiveorbit.studio/assets/brand/fiveorbit-social.png">
   <title>{e(title)}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/studio.css?v=catalog-20261230">
   <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 {scripts}
 </head>
@@ -127,7 +127,7 @@ for app in APPS:
 
 def redirect(path,destination):
     # Preserve campaign parameters and fragments on legacy product links.
-    content=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FiveOrbit Studio</title><link rel="stylesheet" href="/studio.css"><link rel="canonical" href="{destination}"></head><body><main class="redirect-fallback wrap"><h1>Find your next little world.</h1><p>This page has moved. <a href="{destination}">Continue to the app</a>.</p></main><script>location.replace({json.dumps(destination)} + location.search + location.hash);</script></body></html>'''
+    content=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FiveOrbit Studio</title><link rel="stylesheet" href="/studio.css?v=catalog-20261230"><link rel="canonical" href="{destination}"></head><body><main class="redirect-fallback wrap"><h1>Find your next little world.</h1><p>This page has moved. <a href="{destination}">Continue to the app</a>.</p></main><script>location.replace({json.dumps(destination)} + location.search + location.hash);</script></body></html>'''
     write(path,content)
 redirect('prims-lines/index.html','/prism-lines/')
 redirect('daily-oracle/index.html','/daily-spirit/')
