@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "niche-or-no",
+    "name": "Niche or No",
+    "platform": "Browser game",
+    "availability": "Play instantly in your browser",
+    "url": "https://nicheorno.fiveorbit.studio/",
+    "image": "/assets/games/niche-or-no.png",
+    "description": "Go for rare answers or chase the popular ones. Choose Niche or Common, then take on 15 questions with 15 seconds for each.",
+    "action": "Play now"
+  },
+  {
+    "slug": "crazy-coffee-rush",
+    "name": "Crazy Coffee Rush",
+    "platform": "Roblox \u00b7 All Ages",
+    "availability": "Public on Roblox \u00b7 Minimal maturity",
+    "url": "https://www.roblox.com/games/91844191570865/Crazy-Coffee-Rush",
+    "image": "/assets/games/crazy-coffee-rush.webp",
+    "description": "Run your own caf\u00e9. Take orders, brew espresso, pour lattes, unlock recipes, and build your shop alongside other players.",
+    "action": "Play on Roblox"
+  },
+  {
+    "slug": "bayline-crime-city",
+    "name": "Bayline: Crime City",
+    "platform": "Roblox \u00b7 Ages 16+",
+    "availability": "Public on Roblox \u00b7 Mild violence and light, unrealistic blood",
+    "url": "https://www.roblox.com/games/119420353958163/Bayline-Crime-City",
+    "image": "/assets/games/bayline-crime-city.webp",
+    "description": "Explore an open city of story missions, street races, vehicles, and jobs. Build your garage and make your way through Bayline.",
+    "action": "Play on Roblox"
+  }
+]

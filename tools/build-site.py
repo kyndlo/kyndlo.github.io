@@ -6,6 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = json.loads((ROOT / 'data/apps.json').read_text())
+GAMES = json.loads((ROOT / 'data/games.json').read_text())
 ARROW = '<span aria-hidden="true">↗</span>'
 
 def brand():
@@ -13,13 +14,13 @@ def brand():
 
 def header():
     return f'''<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">{brand()}<nav aria-label="Primary navigation"><a href="/#apps">Apps</a><a href="/#story">Our story</a><a href="mailto:carlos@kyndlo.com">Contact</a></nav></header>'''
+<header class="site-header wrap">{brand()}<nav aria-label="Primary navigation"><a href="/#games">Games</a><a href="/#apps">Apps</a><a href="/#story">Our story</a><a href="mailto:carlos@kyndlo.com">Contact</a></nav></header>'''
 
 def footer():
     return f'''<footer class="site-footer"><div class="wrap footer-inner">{brand()}<p>© 2026 KYNDLO LLC</p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="mailto:carlos@kyndlo.com">Contact</a></nav></div></footer>'''
 
 def page(title, desc, body, path='/', attrs='', download=False, analytics=True):
-    scripts = '<script defer src="/scripts/hiddenform-analytics.js?v=fiveorbit-analytics-3"></script>' if analytics else ''
+    scripts = '<script defer src="/scripts/hiddenform-analytics.js?v=fiveorbit-analytics-4"></script>' if analytics else ''
     if download:
         scripts += '\n<script defer src="/scripts/download.js?v=fiveorbit-analytics-2"></script>'
     return f'''<!doctype html>
@@ -80,10 +81,10 @@ def write(path, text):
 
 hidden, prism, kyndlo, spirit = APPS
 hero = f'''<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-copy"><h1 id="hero-title">Little worlds.<br>Big <span>possibilities.</span></h1><p>Games to get lost in. Apps to bring you closer.<br class="desktop-break"> Made with care by our family, for yours.</p><a class="button" href="#apps">Explore our apps <span aria-hidden="true">↓</span></a></div>
+<div class="hero-copy"><h1 id="hero-title">Little worlds.<br>Big <span>possibilities.</span></h1><p>Games to get lost in. Apps to bring you closer.<br class="desktop-break"> Made with care by our family, for yours.</p><a class="button" href="#games">Explore games & apps <span aria-hidden="true">↓</span></a></div>
 <div class="hero-visual">{phone(hidden,'hero-hiddenform',True)}{phone(prism,'hero-prism',True)}</div>
 </section>
-<nav class="app-index wrap" aria-label="Explore our apps">{''.join(f'<a href="#{a["slug"]}">{a["name"]}</a>' for a in APPS)}</nav>'''
+<nav class="app-index wrap" aria-label="Explore games and apps">{''.join(f'<a href="#{g["slug"]}">{g["name"]}</a>' for g in GAMES)}{''.join(f'<a href="#{a["slug"]}">{a["name"]}</a>' for a in APPS)}</nav>'''
 
 def featured(app):
     slug=app['slug']
@@ -96,8 +97,11 @@ def compact(app):
     return f'''<article class="compact-app {slug}" id="{slug}" aria-labelledby="{slug}-title">{icon(app)}<div class="compact-copy"><h2 id="{slug}-title">{app['name']}</h2><h3>{' '.join(app['headline'])}</h3><p>{app['description']}</p><div class="compact-actions"><a class="button" href="{dest}">{label} {ARROW}</a><p class="availability">{app['availability']}</p></div></div><a class="compact-more" href="/{slug}/{'download/' if slug=='daily-spirit' else ''}">{'Check availability' if slug=='daily-spirit' else 'Explore the app'} {ARROW}</a></article>'''
 
 story = '''<section class="story wrap" id="story" aria-labelledby="story-title"><div class="story-mark"><img src="/assets/brand/fiveorbit-stacked-light.svg" width="600" height="460" alt="FiveOrbit Studio: five family members, connected by three orbits"></div><div><h2 id="story-title">Five orbits.<br>One shared world.</h2><p>We’re a husband-and-wife team making games and apps with curiosity, care, and a little imagination. FiveOrbit is named for our family of five — connected by the gravity of love.</p><a class="text-link" href="mailto:carlos@kyndlo.com">Say hello <span aria-hidden="true">↗</span></a></div></section>'''
-body=f'<main id="main">{hero}<section class="collection wrap" id="apps" aria-label="Our apps and games">{featured(hidden)}{featured(prism)}{featured(kyndlo)}{featured(spirit)}</section>{story}</main>'
-write('index.html',page('FiveOrbit Studio — Little worlds. Big possibilities.','Explore HiddenForm, Prism Lines, Kyndlo and Daily Spirit. Games and apps made with care by our family, for yours.',body))
+def game_card(game):
+    return f'''<article class="web-game" id="{game['slug']}" aria-labelledby="{game['slug']}-title"><a class="game-art" href="{e(game['url'],quote=True)}" data-play-game="{game['slug']}" aria-label="{e(game['action']+' '+game['name'],quote=True)}"><img src="{game['image']}" alt="{e(game['name'])} game artwork" width="768" height="432" loading="lazy"></a><div class="game-copy"><p class="category">{e(game['platform'])}</p><h3 id="{game['slug']}-title">{e(game['name'])}</h3><p>{e(game['description'])}</p><a class="button" href="{e(game['url'],quote=True)}" data-play-game="{game['slug']}">{game['action']} {ARROW}</a><p class="availability">{e(game['availability'])}</p></div></article>'''
+games_section='<section class="games-section wrap" id="games" aria-labelledby="games-title"><div class="games-heading"><p class="category">Find your next little world</p><h2 id="games-title">Jump in. Play your way.</h2><p>From quick browser challenges to worlds on Roblox. Pick a game and start playing.</p></div><div class="games-grid">'+''.join(game_card(g) for g in GAMES)+'</div></section>'
+body=f'<main id="main">{hero}{games_section}<section class="collection wrap" id="apps" aria-label="Our apps and games">{featured(hidden)}{featured(prism)}{featured(kyndlo)}{featured(spirit)}</section>{story}</main>'
+write('index.html',page('FiveOrbit Studio — Little worlds. Big possibilities.','Play Niche or No, Crazy Coffee Rush and Bayline: Crime City. Discover HiddenForm, Prism Lines, Kyndlo and Daily Spirit from FiveOrbit Studio.',body))
 
 for app in APPS:
     slug=app['slug']

@@ -167,6 +167,10 @@
     const link = event.target.closest('a[href]');
     if (!link) return;
     const url = new URL(link.href);
+    if (link.dataset?.playGame) {
+      if (enabled && consent === 'granted') gtag('event', 'play_click', {app_slug: link.dataset.playGame, game: link.dataset.playGame, platform: url.hostname === 'nicheorno.fiveorbit.studio' ? 'browser' : 'roblox', page_type: 'home', link_url: url.origin + url.pathname, transport_type: 'beacon'});
+      return;
+    }
     const store = storeOf(url);
     const cta = url.origin === location.origin && appForPath(url.pathname) && url.pathname.includes('/download/');
     if (!enabled || consent !== 'granted') return;

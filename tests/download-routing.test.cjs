@@ -173,4 +173,16 @@ const studioLocal=simulate(apps[1],devices[3],{studioConsent:'granted',hostname:
 assert.equal(studioLocal.inserted.filter(x=>x.tag==='script').length,0);
 assert.equal(studioLocal.navigations.length,1);
 cases++;
+// Direct browser/Roblox plays honor consent without intercepting navigation.
+for (const game of JSON.parse(readFileSync(resolve(root,'data/games.json'),'utf8'))) {
+  for (const consent of ['granted','denied']) {
+    const run=simulate(apps[0],devices[4],{studioConsent:consent,page:'/'});
+    const link={href:game.url,dataset:{playGame:game.slug}};
+    run.callbacks.click({target:{closest(){return link;}},preventDefault(){throw Error('Play navigation must remain direct');}});
+    const events=run.context.window.dataLayer.filter(a=>a[0]==='event'&&a[1]==='play_click');
+    assert.equal(events.length,consent==='granted'?1:0);
+    if(events.length) {assert.equal(events[0][2].app_slug,game.slug);assert.equal(events[0][2].platform,game.slug==='niche-or-no'?'browser':'roblox');}
+    cases++;
+  }
+}
 console.log(`${cases} routing / campaign / consent cases passed; no live network requests.`);
