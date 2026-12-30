@@ -11,3 +11,9 @@ Creator account pirumpy lists these two experiences; the ownership picker shows 
 The static generator reads data/games.json for direct-play games and data/apps.json for mobile products. New play_click events include app_slug/game and browser/roblox platform, and only fire with analytics consent. No install or purchase events are synthesized. Play links are never intercepted.
 
 Validation: 62 simulated routing/campaign/consent cases; 18 pages and 247 local references; desktop and 390px mobile rendered checks; direct Niche or No navigation; no changes to ads.txt, app-ads.txt or CNAME.
+
+## Presentation correction
+
+The seven products now share the original featured-section structure, in this order: HiddenForm, Prism Lines, Niche or No, Crazy Coffee Rush, Bayline: Crime City, Kyndlo, Daily Spirit. Removed the separate game-card grid and introduction. New games use genuine identity icons, a short editorial headline, one direct-play action and one availability line. Coffee Rush alternates artwork and copy on desktop; every section places copy/actions above artwork on phones. Niche or No uses an actual 390px mobile title-screen capture in the existing phone frame. Roblox illustrations retain their original aspect ratio in landscape frames. Official Roblox icons were downloaded from the verified Creator Dashboard image sources.
+
+The seven-link index follows document order: one row on wide screens, centered rows on tablets, two columns plus a centered final entry on phones. Both #games and #apps resolve to the start of the collection. Homepage showcase images load eagerly to avoid empty frames on anchor entry; product pages retain their prior loading behavior. Desktop and 320/390/768px widths checked for horizontal overflow; all seven visuals verified loaded. Regression suite: 62 routing/campaign/consent cases; static verification: 18 pages, 250 references, ordered featured sections and direct-play links.

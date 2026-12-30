@@ -55,3 +55,16 @@ for logo in (ROOT/'assets/brand').glob('*.svg'):
     assert len([el for el in tree.iter() if el.tag.endswith('ellipse')])==3
     assert not any(el.tag.endswith('image') or el.tag.endswith('text') for el in tree.iter()), 'Font/raster dependency in SVG'
 print(f'{len(pages)} pages, {checked} local links/assets, CSS assets, store availability and twelve SVG logos verified.')
+
+# All products use one presentation system in discovery order, with real direct play links.
+home=(ROOT/'index.html').read_text()
+expected=['hiddenform','prism-lines','niche-or-no','crazy-coffee-rush','bayline-crime-city','kyndlo','daily-spirit']
+assert re.findall(r'<article class="featured [^"]+" id="([^"]+)"',home)==expected
+assert 'games-grid' not in home and 'web-game' not in home
+assert 'id="games"' in home and 'id="apps"' in home
+assert home.count('loading="eager"')==7
+for game in json.loads((ROOT/'data/games.json').read_text()):
+    assert (ROOT/game['icon'].lstrip('/')).is_file()
+    assert home.count('data-play-game="'+game['slug']+'"')==1
+    assert game['url'] in home
+print('Seven ordered feature sections, direct play actions, anchor aliases and eager showcase images verified.')
