@@ -68,3 +68,5 @@ for game in json.loads((ROOT/'data/games.json').read_text()):
     assert home.count('data-play-game="'+game['slug']+'"')==1
     assert game['url'] in home
 print('Seven ordered feature sections, direct play actions, anchor aliases and eager showcase images verified.')
+assert home.index('id="games"') < home.index('id="hiddenform"')
+assert home.index('id="bayline-crime-city"') < home.index('id="apps"') < home.index('id="kyndlo"')
